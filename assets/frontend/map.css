@@ -1,0 +1,472 @@
+.modal-maps-wrapper {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 12px;
+}
+
+.modal-maps-wrapper.modal-maps-layout-sidebar {
+	grid-template-columns: minmax(240px, 320px) 1fr;
+}
+
+.modal-maps-wrapper.modal-maps-layout-floating .modal-maps-filter-panel {
+	position: absolute;
+	left: 12px;
+	top: 12px;
+	z-index: 1000;
+	width: min(320px, calc(100% - 24px));
+	background: rgba(255, 255, 255, 0.98);
+	padding: 12px;
+	border-radius: 8px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.modal-maps-container {
+	position: relative;
+	width: 100%;
+	min-height: 520px;
+	background: #f7f7f7;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.modal-maps-container[data-empty='1']::after {
+	content: 'No listings found in this area.';
+	position: absolute;
+	z-index: 500;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	background: #fff;
+	border: 1px solid #e2e2e2;
+	padding: 8px 12px;
+	border-radius: 20px;
+	font-size: 12px;
+}
+
+.modal-maps-container[data-error='1'] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	box-sizing: border-box;
+}
+
+.mm-map-error {
+	max-width: 520px;
+	text-align: center;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	color: #374151;
+	padding: 10px 14px;
+	border-radius: 10px;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.mm-filters {
+	background: #fff;
+	border: 1px solid #d9e2f2;
+	border-radius: 12px;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+}
+
+.mm-filter-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.mm-filter-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #334155;
+	line-height: 1.35;
+}
+
+.mm-filter-input,
+.mm-filter-search {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 9px 12px;
+	border: 1px solid #c8d3e6;
+	border-radius: 9px;
+	background: #fff;
+	color: #1f2937;
+	font-size: 14px;
+	line-height: 1.35;
+}
+
+.mm-filter-input:focus,
+.mm-filter-search:focus {
+	border-color: #7aa2f7;
+	outline: 0;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.mm-filter-checkbox {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 13px;
+}
+
+.mm-filter-number {
+	max-width: 100%;
+}
+
+body.mm-modal-open {
+	overflow: hidden;
+}
+
+.mm-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(10, 18, 33, 0.55);
+	backdrop-filter: blur(9px) saturate(130%);
+	-webkit-backdrop-filter: blur(9px) saturate(130%);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 18px;
+	overflow-y: auto;
+	z-index: 9999;
+}
+
+.mm-modal-backdrop.is-open {
+	display: flex;
+	animation: mmModalFadeIn 180ms ease;
+}
+
+.mm-modal {
+	position: relative;
+	width: min(980px, calc(100vw - 24px));
+	max-height: calc(100vh - 24px);
+	max-height: calc(100dvh - 24px);
+	background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+	border-radius: 16px;
+	border: 1px solid #e5e7eb;
+	padding: clamp(14px, 2vw, 20px);
+	box-shadow: 0 24px 58px rgba(15, 23, 42, 0.2);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	animation: mmModalPopIn 220ms ease;
+}
+
+.mm-modal-close {
+	position: absolute;
+	right: 12px;
+	top: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border: 1px solid #d1d5db;
+	background: #ffffff;
+	border-radius: 999px;
+	cursor: pointer;
+	font-size: 19px;
+	line-height: 1;
+	color: #374151;
+}
+
+.mm-modal-close:hover {
+	background: #f9fafb;
+	border-color: #9ca3af;
+}
+
+.mm-modal-content {
+	min-height: 0;
+	overflow-y: auto;
+	overflow-x: hidden;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+	padding-right: 4px;
+}
+
+.mm-popup {
+	max-width: 100%;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 12px;
+	min-width: 0;
+}
+
+.mm-popup * {
+	box-sizing: border-box;
+}
+
+.mm-popup-column {
+	min-width: 0;
+	display: grid;
+	gap: 12px;
+	align-content: start;
+}
+
+.mm-popup-head {
+	padding-right: 40px;
+}
+
+.mm-popup-title {
+	margin: 0;
+	font-size: clamp(18px, 2vw, 22px);
+	font-weight: 800;
+	letter-spacing: -0.015em;
+	color: #0f172a;
+	line-height: 1.2;
+}
+
+.mm-popup-excerpt {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.45;
+	color: #374151;
+}
+
+.mm-popup-media {
+	border-radius: 12px;
+	overflow: hidden;
+	border: 1px solid #e5e7eb;
+	background: #ffffff;
+}
+
+.mm-popup-main-image {
+	display: block;
+	width: 100%;
+	max-height: clamp(120px, 18vh, 180px);
+	object-fit: cover;
+}
+
+.mm-popup-description {
+	font-size: 16px;
+	line-height: 1.55;
+	color: #111827;
+	background: #f8fafc;
+	border: 0;
+	border-radius: 12px;
+	padding: 12px;
+	overflow-wrap: anywhere;
+}
+
+.mm-popup-taxonomies {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mm-popup-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 11px;
+	font-size: 12px;
+	line-height: 1.2;
+	font-weight: 500;
+	color: #111827;
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 999px;
+	user-select: none;
+	pointer-events: none;
+}
+
+.mm-popup-chip-label {
+	font-weight: 700;
+	color: #374151;
+}
+
+.mm-popup-toggle {
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	background: #ffffff;
+}
+
+.mm-popup-toggle + .mm-popup-toggle {
+	margin-top: 0;
+}
+
+.mm-popup-toggle-summary {
+	list-style: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 12px 14px;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: #111827;
+}
+
+.mm-popup-toggle-summary::-webkit-details-marker {
+	display: none;
+}
+
+.mm-popup-toggle-summary::after {
+	content: '+';
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	min-width: 18px;
+	font-size: 19px;
+	font-weight: 400;
+	color: #6b7280;
+}
+
+.mm-popup-toggle[open] .mm-popup-toggle-summary::after {
+	content: '\2212';
+}
+
+.mm-popup-toggle-count {
+	margin-left: auto;
+	font-size: 12px;
+	font-weight: 600;
+	color: #6b7280;
+}
+
+.mm-popup-fields {
+	margin: 0;
+	padding: 0 14px 12px;
+	list-style: none;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 8px;
+}
+
+.mm-popup-fields li {
+	margin: 0;
+	padding: 8px 0;
+	border-bottom: 1px solid #f3f4f6;
+	background: #ffffff;
+	color: #1f2937;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	align-items: start;
+	column-gap: 10px;
+	row-gap: 4px;
+	font-size: 16px;
+}
+
+.mm-popup-fields li:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.mm-popup-label {
+	display: inline;
+	color: #0f172a;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	min-width: 0 !important;
+	width: auto !important;
+	margin: 0;
+	padding: 0;
+}
+
+.mm-popup-value {
+	font-weight: 500;
+	color: #111827;
+	min-width: 0;
+}
+
+.mm-marker-tooltip {
+	background: #0f172a;
+	color: #fff;
+	border: 0;
+	border-radius: 8px;
+	padding: 4px 8px;
+	font-size: 12px;
+	font-weight: 600;
+	box-shadow: 0 8px 20px rgba(2, 6, 23, 0.35);
+}
+
+.mm-marker-tooltip:before {
+	border-top-color: #0f172a;
+}
+
+@media (max-width: 767px) {
+	.modal-maps-wrapper.modal-maps-layout-sidebar {
+		grid-template-columns: 1fr;
+	}
+
+	.modal-maps-container {
+		min-height: 420px;
+	}
+
+	.mm-modal {
+		width: calc(100vw - 10px);
+		max-height: calc(100vh - 10px);
+		max-height: calc(100dvh - 10px);
+		padding: 12px;
+		border-radius: 10px;
+	}
+
+	.mm-popup {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	.mm-popup-title {
+		font-size: 20px;
+	}
+
+	.mm-popup-excerpt,
+	.mm-popup-description,
+	.mm-popup-fields li,
+	.mm-popup-toggle-summary {
+		font-size: 16px;
+	}
+
+	.mm-popup-fields li {
+		grid-template-columns: 1fr;
+		row-gap: 2px;
+	}
+
+	.mm-popup-label {
+		display: inline;
+	}
+
+	.mm-modal-close {
+		right: 8px;
+		top: 8px;
+	}
+
+	.mm-popup-main-image {
+		max-height: min(140px, 18vh);
+	}
+
+	.mm-filter-input,
+	.mm-filter-search {
+		min-height: 38px;
+	}
+}
+
+@keyframes mmModalFadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes mmModalPopIn {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
